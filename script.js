@@ -4,6 +4,42 @@
   // Enable progressive scroll-reveal styles only when JS runs
   document.documentElement.classList.add('js-enabled');
 
+  // Day / Night Mode Toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-label');
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute(
+        'aria-label',
+        isDark ? 'Switch to day mode' : 'Switch to night mode'
+      );
+    }
+    if (themeLabel) {
+      themeLabel.textContent = isDark ? 'Day' : 'Night';
+    }
+  }
+
+  const currentTheme =
+    document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(currentTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const active = document.documentElement.getAttribute('data-theme');
+      const nextTheme = active === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem('portfolio-theme', nextTheme);
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+    });
+  }
+
   // Dynamic footer year
   const yearEl = document.getElementById('current-year');
   if (yearEl) {

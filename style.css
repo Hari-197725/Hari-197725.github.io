@@ -2,25 +2,34 @@
    Design Tokens & Base Reset
    ========================================================================== */
 :root {
-  --bg: #ffffff;
-  --bg-alt: #f8fafc;
+  color-scheme: light;
+  --bg: #f8fafc;
+  --bg-alt: #f1f5f9;
   --surface: #ffffff;
+  --header-bg: rgba(248, 250, 252, 0.88);
   --text: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
 
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: #f0fdfa;
-  --accent-border: #99f6e4;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: #eef2ff;
+  --accent-border: #c7d2fe;
 
-  --edu-accent: #1d4ed8;
-  --edu-soft: #eff6ff;
+  --btn-primary-bg: #4f46e5;
+  --btn-primary-hover: #4338ca;
+
+  --edu-accent: #0284c7;
+  --edu-soft: #e0f2fe;
+
+  --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+  --hero-glow: radial-gradient(640px circle at 85% 15%, rgba(79, 70, 229, 0.08), transparent 65%),
+               radial-gradient(520px circle at 10% 80%, rgba(2, 132, 199, 0.06), transparent 60%);
 
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
 
   --radius-sm: 6px;
   --radius-md: 12px;
@@ -32,6 +41,37 @@
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --bg-alt: #0f172a;
+  --surface: #131c31;
+  --header-bg: rgba(11, 17, 32, 0.88);
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+
+  --accent: #818cf8;
+  --accent-hover: #a5b4fc;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-border: rgba(129, 140, 248, 0.35);
+
+  --btn-primary-bg: #4f46e5;
+  --btn-primary-hover: #6366f1;
+
+  --edu-accent: #38bdf8;
+  --edu-soft: rgba(56, 189, 248, 0.16);
+
+  --brand-gradient: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%);
+  --hero-glow: radial-gradient(640px circle at 85% 15%, rgba(99, 102, 241, 0.14), transparent 65%),
+               radial-gradient(520px circle at 10% 80%, rgba(56, 189, 248, 0.1), transparent 60%);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.42);
 }
 
 *,
@@ -54,6 +94,7 @@ body {
   color: var(--text);
   background-color: var(--bg);
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 img,
@@ -193,12 +234,12 @@ dd {
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background-color: var(--btn-primary-bg);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  background-color: var(--btn-primary-hover);
 }
 
 .btn-secondary {
@@ -237,10 +278,11 @@ dd {
   top: 0;
   z-index: 100;
   height: var(--nav-height);
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: var(--header-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .navbar {
@@ -248,7 +290,7 @@ dd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
 .brand {
@@ -269,7 +311,7 @@ dd {
   width: 34px;
   height: 34px;
   border-radius: var(--radius-sm);
-  background-color: var(--text);
+  background: var(--brand-gradient);
   color: #ffffff;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -279,7 +321,56 @@ dd {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.theme-toggle:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.theme-toggle .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 .nav-links {
@@ -349,6 +440,7 @@ dd {
    ========================================================================== */
 .hero {
   padding-block: 72px 84px;
+  background-image: var(--hero-glow);
 }
 
 .hero-grid {
@@ -425,10 +517,11 @@ dd {
 }
 
 .hero-card {
-  background-color: var(--bg-alt);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
+  box-shadow: var(--shadow-sm);
 }
 
 .hero-card-header {
@@ -903,6 +996,9 @@ dd {
     transition: none;
   }
 
+  body,
+  .site-header,
+  .theme-toggle,
   .card,
   .btn {
     transition: none;
@@ -946,6 +1042,7 @@ dd {
     top: var(--nav-height);
     left: 0;
     right: 0;
+    margin-left: 0;
     background-color: var(--surface);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-md);
@@ -986,6 +1083,15 @@ dd {
 @media (max-width: 480px) {
   .container {
     padding-inline: 16px;
+  }
+
+  .theme-label {
+    display: none;
+  }
+
+  .theme-toggle {
+    padding: 0 10px;
+    height: 42px;
   }
 
   .hero-actions {
