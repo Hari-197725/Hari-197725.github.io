@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ExternalLink, FolderGit2 } from 'lucide-react';
+import { GitHubLogo } from './SocialLinks';
 import { FEATURED_PROJECT, PROJECTS } from '../data/portfolioData';
 
 const gridVariants = {
@@ -89,10 +90,11 @@ export default function ProjectsSection() {
                 href={FEATURED_PROJECT.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
+                aria-label="GitHub"
+                title="GitHub"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 shadow-sm transition duration-200 hover:scale-110 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-md hover:shadow-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
               >
-                GitHub Profile
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                <GitHubLogo className="h-4 w-4" />
               </a>
             </div>
           </div>

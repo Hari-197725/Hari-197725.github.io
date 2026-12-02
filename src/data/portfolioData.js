@@ -12,9 +12,7 @@ export const PROFILE = {
   phone: '+91 9894454432',
   phoneHref: 'tel:+919894454432',
   linkedin: 'https://linkedin.com/in/hariharanmn',
-  linkedinDisplay: 'linkedin.com/in/hariharanmn',
   github: 'https://github.com/Hari-197725',
-  githubDisplay: 'github.com/Hari-197725',
   resumeUrl: './resume.pdf',
   languages: ['English', 'Tamil'],
   aboutParagraphs: [

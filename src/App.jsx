@@ -8,6 +8,7 @@ import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
 import ExperienceSection from './components/ExperienceSection';
 import ContactSection from './components/ContactSection';
+import { SocialIconLinks } from './components/SocialLinks';
 import { PROFILE } from './data/portfolioData';
 
 const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
@@ -82,7 +83,7 @@ export default function App() {
         />
 
         <main id="main-content">
-          <HeroSection isDark={isDark} />
+          <HeroSection />
           <AboutSection />
           <SkillsSection />
           <ProjectsSection />
@@ -93,14 +94,17 @@ export default function App() {
         <footer className="border-t border-slate-200/80 bg-white/70 py-7 backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-950/70">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-slate-500 dark:text-slate-400 sm:px-6 sm:text-sm">
             <p>
-              &copy; {new Date().getFullYear()} {PROFILE.name}. Built with React, Tailwind CSS, Framer Motion &amp; Three.js.
+              &copy; {new Date().getFullYear()} {PROFILE.name}. Built with React, Tailwind CSS &amp; Framer Motion.
             </p>
-            <a
-              href="#home"
-              className="font-semibold text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
-            >
-              Back to top ↑
-            </a>
+            <div className="flex items-center gap-4">
+              <SocialIconLinks size="sm" />
+              <a
+                href="#home"
+                className="font-semibold text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+              >
+                Back to top ↑
+              </a>
+            </div>
           </div>
         </footer>
       </div>

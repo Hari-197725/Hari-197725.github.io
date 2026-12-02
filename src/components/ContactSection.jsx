@@ -1,15 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  Github,
-  Linkedin,
-  Mail,
-  Phone,
-} from 'lucide-react';
+import { Check, Copy, Download, Mail, Phone } from 'lucide-react';
+import { GitHubLogo, LinkedInLogo } from './SocialLinks';
 import { PROFILE } from '../data/portfolioData';
 
 export default function ContactSection() {
@@ -127,19 +119,21 @@ export default function ContactSection() {
             className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80"
           >
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-slate-500 uppercase dark:text-slate-400">
-                <Linkedin className="h-3.5 w-3.5 text-indigo-500" aria-hidden="true" />
+              <div className="font-mono text-xs font-semibold text-slate-500 uppercase dark:text-slate-400">
                 LinkedIn
               </div>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 break-all text-sm font-semibold text-slate-900 transition hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-400"
-              >
-                {PROFILE.linkedinDisplay}
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              </a>
+              <div className="mt-3">
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 shadow-sm transition duration-200 hover:scale-110 hover:border-sky-400 hover:text-sky-600 hover:shadow-lg hover:shadow-sky-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:hover:shadow-sky-400/20"
+                >
+                  <LinkedInLogo className="h-6 w-6" />
+                </a>
+              </div>
             </div>
             <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
               Professional Profile
@@ -155,19 +149,21 @@ export default function ContactSection() {
             className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/80"
           >
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold text-slate-500 uppercase dark:text-slate-400">
-                <Github className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
+              <div className="font-mono text-xs font-semibold text-slate-500 uppercase dark:text-slate-400">
                 GitHub
               </div>
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 break-all text-sm font-semibold text-slate-900 transition hover:text-indigo-600 dark:text-slate-100 dark:hover:text-indigo-400"
-              >
-                {PROFILE.githubDisplay}
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              </a>
+              <div className="mt-3">
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 shadow-sm transition duration-200 hover:scale-110 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 dark:hover:shadow-indigo-400/20"
+                >
+                  <GitHubLogo className="h-6 w-6" />
+                </a>
+              </div>
             </div>
             <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
               Code &amp; Repositories

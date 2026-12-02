@@ -1,16 +1,17 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
-import HeroScene from './HeroScene';
+import { ArrowRight, Download, MapPin } from 'lucide-react';
+import JavaCodeBackground from './JavaCodeBackground';
+import { SocialIconLinks } from './SocialLinks';
 import { PROFILE } from '../data/portfolioData';
 
-export default function HeroSection({ isDark }) {
+export default function HeroSection() {
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
       className="relative overflow-hidden py-16 sm:py-24 lg:py-28"
     >
-      <HeroScene isDark={isDark} />
+      <JavaCodeBackground />
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
         {/* Left Hero Intro */}
@@ -55,25 +56,8 @@ export default function HeroSection({ isDark }) {
             </a>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-5 text-sm text-slate-600 dark:text-slate-400">
-            <a
-              href={PROFILE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium transition hover:text-indigo-600 dark:hover:text-indigo-300"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              {PROFILE.githubDisplay}
-            </a>
-            <a
-              href={PROFILE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium transition hover:text-indigo-600 dark:hover:text-indigo-300"
-            >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
-              {PROFILE.linkedinDisplay}
-            </a>
+          <div className="mt-7">
+            <SocialIconLinks />
           </div>
         </motion.div>
 
