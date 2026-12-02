@@ -33,15 +33,19 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
         aria-label="Primary Navigation"
         className="mx-auto flex h-[70px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
       >
-        {/* Brand */}
+        {/* Brand Photo */}
         <a
           href="#home"
-          className="flex shrink-0 items-center gap-2.5 text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-base"
+          aria-label={`${PROFILE.name} — Home`}
+          className="flex shrink-0 items-center rounded-full ring-2 ring-indigo-500/40 transition hover:scale-105 hover:ring-indigo-500 dark:ring-indigo-400/40 dark:hover:ring-indigo-400"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-sky-500 font-mono text-xs font-semibold text-white shadow-sm">
-            {PROFILE.initials}
-          </span>
-          <span>{PROFILE.name}</span>
+            <span className="h-10 w-10 overflow-hidden rounded-full bg-slate-900 shadow-sm">
+              <img
+                src={PROFILE.avatarUrl}
+                alt={PROFILE.name}
+                className="h-full w-full scale-115 object-cover object-top"
+              />
+            </span>
         </a>
 
         {/* Desktop Links with Framer Motion layoutId active indicator */}
@@ -52,11 +56,10 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  isActive
+                className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${isActive
                     ? 'text-indigo-600 dark:text-indigo-300'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
-                }`}
+                  }`}
               >
                 {isActive && (
                   <motion.span
@@ -138,11 +141,10 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={handleLinkClick}
-                    className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                      isActive
+                    className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive
                         ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300'
                         : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900'
-                    }`}
+                      }`}
                   >
                     {item.label}
                   </a>
