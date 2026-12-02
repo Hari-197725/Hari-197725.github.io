@@ -49,9 +49,7 @@ export const FEATURED_PROJECT = {
     'Lombok',
     'Swagger / OpenAPI',
   ],
-  // Placeholder: add specific repository URL when published
-  repoUrl: null,
-  profileUrl: 'https://github.com/Hari-197725',
+  repoUrl: 'https://github.com/Hari-197725/bus-management-system-spring-boot',
 };
 
 export const PROJECTS = [
