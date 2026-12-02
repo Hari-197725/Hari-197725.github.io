@@ -3,10 +3,11 @@ export const PROFILE = {
   initials: 'HM',
   avatarUrl: './profile.jpg',
   role: 'Backend Software Developer',
-  targetRole: 'Entry-level Java Developer',
-  headlineStack: 'Java 17 · Spring Boot · PostgreSQL',
+  targetRole: 'Entry-Level Java Developer',
+  coreFocus:
+    'RESTful APIs · Layered Architecture · JPA / Hibernate · Swagger / OpenAPI',
   heroIntro:
-    'Building scalable RESTful APIs, secure Firebase authentication flows, and clean layered architectures with Java 17, Spring Boot, and PostgreSQL.',
+    'Backend developer focused on clean architecture, secure APIs, and reliable server-side systems built to scale.',
   location: 'Madurai, Tamil Nadu - 625005',
   email: 'hariharansubbhia@gmail.com',
   phone: '+91 9894454432',

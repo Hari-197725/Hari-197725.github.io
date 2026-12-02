@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_ITEMS = [
@@ -31,25 +31,25 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/75 backdrop-blur-xl transition-colors duration-300 dark:border-slate-800/80 dark:bg-slate-950/75">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-[70px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
+        className="flex h-[70px] w-full items-center justify-between gap-4 px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:px-10"
       >
-        {/* Brand Photo */}
+        {/* Left: Circular Profile Photo */}
         <a
           href="#home"
           aria-label={`${PROFILE.name} — Home`}
-          className="flex shrink-0 items-center rounded-full ring-2 ring-indigo-500/40 transition hover:scale-105 hover:ring-indigo-500 dark:ring-indigo-400/40 dark:hover:ring-indigo-400"
+          className="flex shrink-0 items-center justify-self-start rounded-full ring-2 ring-indigo-500/40 transition hover:scale-105 hover:ring-indigo-500 dark:ring-indigo-400/40 dark:hover:ring-indigo-400"
         >
-            <span className="h-10 w-10 overflow-hidden rounded-full bg-slate-900 shadow-sm">
-              <img
-                src={PROFILE.avatarUrl}
-                alt={PROFILE.name}
-                className="h-full w-full scale-115 object-cover object-top"
-              />
-            </span>
+          <span className="h-10 w-10 overflow-hidden rounded-full bg-slate-900 shadow-sm">
+            <img
+              src={PROFILE.avatarUrl}
+              alt={PROFILE.name}
+              className="h-full w-full scale-115 object-cover object-top"
+            />
+          </span>
         </a>
 
-        {/* Desktop Links with Framer Motion layoutId active indicator */}
-        <div className="hidden items-center gap-1 md:flex">
+        {/* Center: Desktop Links with Framer Motion layoutId active indicator */}
+        <div className="hidden items-center justify-self-center gap-1 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -74,17 +74,8 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
           })}
         </div>
 
-        {/* Right Controls: Resume CTA, Light/Dark Toggle, Mobile Hamburger */}
-        <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={PROFILE.resumeUrl}
-            download="Hariharan_Resume.pdf"
-            className="hidden items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 sm:inline-flex dark:bg-indigo-500 dark:hover:bg-indigo-400"
-          >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            Resume
-          </a>
-
+        {/* Right: Light/Dark Toggle + Mobile Hamburger */}
+        <div className="flex shrink-0 items-center justify-self-end gap-2">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -133,7 +124,7 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
             transition={{ duration: 0.22, ease: 'easeOut' }}
             className="overflow-hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/95 md:hidden"
           >
-            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
+            <div className="flex w-full flex-col gap-1 px-6 py-4">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -150,16 +141,6 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
                   </a>
                 );
               })}
-
-              <a
-                href={PROFILE.resumeUrl}
-                download="Hariharan_Resume.pdf"
-                onClick={handleLinkClick}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download Resume
-              </a>
             </div>
           </motion.div>
         )}
