@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import AmbientBackground from './components/AmbientBackground';
 import Navbar from './components/Navbar';
@@ -23,6 +23,35 @@ export default function App() {
   });
 
   const [activeSection, setActiveSection] = useState('home');
+  const [highlightedProjectIds, setHighlightedProjectIds] = useState([]);
+  const highlightTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimerRef.current) {
+        clearTimeout(highlightTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleViewRelatedProjects = (projectIds) => {
+    if (!projectIds || projectIds.length === 0) return;
+
+    setHighlightedProjectIds(projectIds);
+    if (highlightTimerRef.current) {
+      clearTimeout(highlightTimerRef.current);
+    }
+    highlightTimerRef.current = setTimeout(() => {
+      setHighlightedProjectIds([]);
+    }, 2800);
+
+    const targetEl =
+      document.getElementById(`project-${projectIds[0]}`) ||
+      document.getElementById('projects');
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -85,8 +114,8 @@ export default function App() {
         <main id="main-content">
           <HeroSection />
           <AboutSection />
-          <SkillsSection />
-          <ProjectsSection />
+          <SkillsSection onViewProjects={handleViewRelatedProjects} />
+          <ProjectsSection highlightedProjectIds={highlightedProjectIds} />
           <ExperienceSection />
           <ContactSection />
         </main>

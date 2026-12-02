@@ -92,6 +92,56 @@
   animation: java-drift-c 22s ease-in-out infinite;
 }
 
+/* Interactive skill badge shimmer sweep & brand glow */
+.skill-badge {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.skill-badge::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .skill-badge::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+}
+
+.skill-badge:hover::after,
+.skill-badge:focus-visible::after {
+  left: 135%;
+}
+
+.skill-badge:hover,
+.skill-badge[data-active='true'] {
+  transform: scale(1.06);
+  box-shadow: 0 0 18px -2px var(--badge-glow, rgba(99, 102, 241, 0.45));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -103,5 +153,10 @@
   .java-drift-2,
   .java-drift-3 {
     animation: none;
+  }
+
+  .skill-badge,
+  .skill-badge::after {
+    transition: none;
   }
 }

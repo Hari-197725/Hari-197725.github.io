@@ -22,47 +22,8 @@ export const PROFILE = {
   ],
 };
 
-export const SKILL_CATEGORIES = [
-  {
-    title: 'Programming Languages',
-    items: ['Java 17', 'SQL'],
-  },
-  {
-    title: 'Frameworks & Libraries',
-    items: ['Spring Boot', 'Spring Data JPA', 'Hibernate ORM', 'Lombok'],
-  },
-  {
-    title: 'API Development',
-    items: [
-      'RESTful APIs',
-      'CRUD Operations',
-      'Jakarta Bean Validation',
-      'Swagger / OpenAPI',
-    ],
-  },
-  {
-    title: 'Databases',
-    items: ['PostgreSQL', 'Google Cloud Firestore'],
-  },
-  {
-    title: 'Core Concepts & Patterns',
-    items: [
-      'Object-Oriented Programming (OOP)',
-      'Data Structures & Algorithms (DSA)',
-      'Layered Architecture',
-      'DTO Pattern',
-      'Builder Pattern',
-      'Repository Pattern',
-      'Mapper Pattern',
-    ],
-  },
-  {
-    title: 'Tools & Platforms',
-    items: ['Git', 'GitHub', 'Maven', 'Eclipse', 'IntelliJ IDEA', 'Postman'],
-  },
-];
-
 export const FEATURED_PROJECT = {
+  id: 'bus-reservation',
   title: 'Bus Reservation System',
   status: 'In Progress',
   summary:
@@ -95,6 +56,7 @@ export const FEATURED_PROJECT = {
 
 export const PROJECTS = [
   {
+    id: 'task-management',
     title: 'Task Management System',
     context: 'Cognifyz · Java Intern',
     description:
@@ -104,6 +66,7 @@ export const PROJECTS = [
     repoUrl: null,
   },
   {
+    id: 'banking-system',
     title: 'Banking System Module',
     context: 'Cognifyz · Java Intern',
     description:
@@ -113,6 +76,7 @@ export const PROJECTS = [
     repoUrl: null,
   },
   {
+    id: 'utilities',
     title: 'To-Do List & Java Utility Apps',
     context: 'Saiket Systems & Cognifyz',
     description:
@@ -120,6 +84,245 @@ export const PROJECTS = [
     tech: ['Java', 'File I/O', 'DSA', 'OOP'],
     // Placeholder: add specific repository URL
     repoUrl: null,
+  },
+];
+
+export const SKILL_CATEGORIES = [
+  {
+    title: 'Programming Languages',
+    accent: 'orange',
+    items: [
+      {
+        name: 'Java 17',
+        brand: 'orange-red',
+        icon: 'coffee',
+        summary:
+          'Primary language for building the Bus Reservation REST API and Java internship applications at Cognifyz and Saiket Systems.',
+        projectIds: ['bus-reservation', 'task-management', 'banking-system', 'utilities'],
+      },
+      {
+        name: 'SQL',
+        brand: 'blue',
+        icon: 'database',
+        summary:
+          'Used to structure and query relational database schemas alongside PostgreSQL and Hibernate ORM.',
+        projectIds: ['bus-reservation'],
+      },
+    ],
+  },
+  {
+    title: 'Frameworks & Libraries',
+    accent: 'emerald',
+    items: [
+      {
+        name: 'Spring Boot',
+        brand: 'spring',
+        icon: 'leaf',
+        summary:
+          'Core framework powering the Bus Reservation System REST API for managing buses, routes, passengers, bookings, and cancellations.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Spring Data JPA',
+        brand: 'spring',
+        icon: 'layers',
+        summary:
+          'Implements the repository and persistence layer over PostgreSQL in the Bus Reservation System.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Hibernate ORM',
+        brand: 'amber',
+        icon: 'blocks',
+        summary:
+          'Handles object-relational mapping and efficient data retrieval with PostgreSQL and Spring Data JPA.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Lombok',
+        brand: 'crimson',
+        icon: 'sparkles',
+        summary:
+          'Reduces boilerplate in Java models and DTOs within the Bus Reservation System backend.',
+        projectIds: ['bus-reservation'],
+      },
+    ],
+  },
+  {
+    title: 'API Development',
+    accent: 'cyan',
+    items: [
+      {
+        name: 'RESTful APIs',
+        brand: 'cyan',
+        icon: 'webhook',
+        summary:
+          'Designed scalable REST endpoints for bus, route, passenger, booking, and cancellation workflows.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'CRUD Operations',
+        brand: 'cyan',
+        icon: 'repeat',
+        summary:
+          'Built full create, read, update, and delete workflows in the Bus Reservation API and Task Management System.',
+        projectIds: ['bus-reservation', 'task-management'],
+      },
+      {
+        name: 'Jakarta Bean Validation',
+        brand: 'indigo',
+        icon: 'shield-check',
+        summary:
+          'Validates incoming API requests alongside global custom exception handling to ensure API reliability.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Swagger / OpenAPI',
+        brand: 'emerald',
+        icon: 'file-code',
+        summary:
+          'Generates interactive REST API documentation for the Bus Reservation System.',
+        projectIds: ['bus-reservation'],
+      },
+    ],
+  },
+  {
+    title: 'Databases',
+    accent: 'blue',
+    items: [
+      {
+        name: 'PostgreSQL',
+        brand: 'blue',
+        icon: 'database',
+        summary:
+          'Primary relational database storing buses, routes, passengers, and booking records in the Bus Reservation System.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Google Cloud Firestore',
+        brand: 'amber',
+        icon: 'flame',
+        summary:
+          'Integrated alongside Firebase Authentication and Admin SDK in the Bus Reservation System.',
+        projectIds: ['bus-reservation'],
+      },
+    ],
+  },
+  {
+    title: 'Core Concepts & Patterns',
+    accent: 'purple',
+    items: [
+      {
+        name: 'Object-Oriented Programming (OOP)',
+        brand: 'purple',
+        icon: 'box',
+        summary:
+          'Applied across Java internship modules (Task Management, Banking System, Quiz, Temperature Converter) and Spring Boot services.',
+        projectIds: ['task-management', 'banking-system', 'utilities', 'bus-reservation'],
+      },
+      {
+        name: 'Data Structures & Algorithms (DSA)',
+        brand: 'purple',
+        icon: 'cpu',
+        summary:
+          'Practiced and applied in Java utility applications like the Calculator and Number Guessing Game during the Saiket Systems internship.',
+        projectIds: ['utilities'],
+      },
+      {
+        name: 'Layered Architecture',
+        brand: 'indigo',
+        icon: 'layers',
+        summary:
+          'Structures controller, service, and repository responsibilities cleanly in the Bus Reservation System.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'DTO Pattern',
+        brand: 'indigo',
+        icon: 'braces',
+        summary:
+          'Decouples API request/response contracts from persistence entities across backend services.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Builder Pattern',
+        brand: 'purple',
+        icon: 'wrench',
+        summary:
+          'Used for clean object construction alongside Lombok and DTOs in Java backend code.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Repository Pattern',
+        brand: 'indigo',
+        icon: 'hard-drive',
+        summary:
+          'Abstracts PostgreSQL persistence and query operations via Spring Data JPA.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Mapper Pattern',
+        brand: 'purple',
+        icon: 'arrow-left-right',
+        summary:
+          'Translates cleanly between entity models and DTO payloads across backend layers.',
+        projectIds: ['bus-reservation'],
+      },
+    ],
+  },
+  {
+    title: 'Tools & Platforms',
+    accent: 'amber',
+    items: [
+      {
+        name: 'Git',
+        brand: 'orange',
+        icon: 'git-branch',
+        summary:
+          'Version control workflow used to track code changes across Java and Spring Boot development.',
+        projectIds: [],
+      },
+      {
+        name: 'GitHub',
+        brand: 'slate',
+        icon: 'git-fork',
+        summary:
+          'Hosts source repositories and project code under github.com/Hari-197725.',
+        projectIds: [],
+      },
+      {
+        name: 'Maven',
+        brand: 'orange-red',
+        icon: 'package',
+        summary:
+          'Build and dependency management tool used in the Spring Boot Bus Reservation System.',
+        projectIds: ['bus-reservation'],
+      },
+      {
+        name: 'Eclipse',
+        brand: 'indigo',
+        icon: 'code-2',
+        summary:
+          'Java IDE used for writing, running, and debugging core Java applications.',
+        projectIds: [],
+      },
+      {
+        name: 'IntelliJ IDEA',
+        brand: 'purple',
+        icon: 'terminal',
+        summary:
+          'Primary IDE for Java 17 and Spring Boot backend API development.',
+        projectIds: [],
+      },
+      {
+        name: 'Postman',
+        brand: 'orange',
+        icon: 'send',
+        summary:
+          'Used to test RESTful API endpoints, authentication tokens, validation, and responses.',
+        projectIds: ['bus-reservation'],
+      },
+    ],
   },
 ];
 
