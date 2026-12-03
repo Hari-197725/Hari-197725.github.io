@@ -30,26 +30,39 @@ export const FEATURED_PROJECT = {
   summary:
     'Developing a scalable Bus Reservation REST API using Spring Boot to manage buses, routes, passengers, bookings, and cancellations.',
   highlights: [
-    'Integrating Firebase Authentication and Admin SDK to verify user login tokens and secure API requests.',
-    'Building a robust relational database schema using PostgreSQL, Spring Data JPA, and Hibernate for efficient data retrieval and management.',
-    'Implementing core business logic for real-time seat availability checks, booking confirmations, and cancellations.',
-    'Engineering global exception handling and input validation using custom exceptions to ensure API reliability.',
-    'Structuring the application using Layered Architecture and generating interactive API documentation using Swagger/OpenAPI.',
+    {
+      label: 'Auth & Security',
+      text: 'Firebase Authentication and Admin SDK token verification for protected APIs.',
+    },
+    {
+      label: 'Database & ORM',
+      text: 'Relational schema design using PostgreSQL, Spring Data JPA, and Hibernate.',
+    },
+    {
+      label: 'Booking Engine',
+      text: 'Real-time seat availability checks, booking confirmations, and cancellations.',
+    },
+    {
+      label: 'API Reliability',
+      text: 'Layered Architecture, global custom exception handling, input validation, and Swagger/OpenAPI docs.',
+    },
+  ],
+  architectureSpecs: [
+    { label: 'API', value: 'RESTful Endpoints & Swagger / OpenAPI' },
+    { label: 'AUTH', value: 'Firebase Auth & Admin SDK' },
+    { label: 'DATA', value: 'PostgreSQL, JPA/Hibernate & Firestore' },
+    { label: 'DESIGN', value: 'Layered Architecture & Global Validation' },
   ],
   tech: [
     'Java 17',
     'Spring Boot',
-    'Firebase Authentication',
-    'Firebase Admin SDK',
-    'Google Cloud Firestore',
     'PostgreSQL',
     'Spring Data JPA',
     'Hibernate',
-    'REST API',
-    'Maven',
-    'Lombok',
+    'Firebase Auth',
     'Swagger / OpenAPI',
   ],
+  extraTech: 'Maven · Lombok',
   repoUrl: 'https://github.com/Hari-197725/bus-management-system-spring-boot',
 };
 
@@ -58,31 +71,50 @@ export const PROJECTS = [
     id: 'task-management',
     title: 'Task Management System',
     context: 'Cognifyz · Java Intern',
+    icon: 'list-checks',
     description:
       'Engineered a Task Management System featuring full CRUD operations and File I/O integration, ensuring 100% data persistence across application sessions.',
     tech: ['Java', 'CRUD Operations', 'File I/O', 'OOP'],
-    // Placeholder: add specific repository URL
-    repoUrl: null,
+    links: [
+      {
+        label: 'Source Code',
+        url: 'https://github.com/Hari-197725/CognifyzInternship',
+      },
+    ],
   },
   {
     id: 'banking-system',
     title: 'Banking System Module',
     context: 'Cognifyz · Java Intern',
+    icon: 'landmark',
     description:
       'Developed a comprehensive Banking System module handling account management, secure deposits, withdrawals, and real-time balance inquiries with robust exception handling.',
     tech: ['Java', 'Exception Handling', 'OOP', 'Clean Code'],
-    // Placeholder: add specific repository URL
-    repoUrl: null,
+    links: [
+      {
+        label: 'Source Code',
+        url: 'https://github.com/Hari-197725/CognifyzInternship',
+      },
+    ],
   },
   {
     id: 'utilities',
     title: 'To-Do List & Java Utility Apps',
     context: 'Saiket Systems & Cognifyz',
+    icon: 'terminal',
     description:
       'Implemented a To-Do List application using File I/O for local persistence alongside utility apps (Calculator, Number Guessing Game, Quiz, Temperature Converter, Number Patterns) applying OOP and DSA.',
     tech: ['Java', 'File I/O', 'DSA', 'OOP'],
-    // Placeholder: add specific repository URL
-    repoUrl: null,
+    links: [
+      {
+        label: 'Saiket Repo',
+        url: 'https://github.com/Hari-197725/SaiketSystems',
+      },
+      {
+        label: 'Cognifyz Repo',
+        url: 'https://github.com/Hari-197725/CognifyzInternship',
+      },
+    ],
   },
 ];
 
