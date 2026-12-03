@@ -72,7 +72,7 @@ const CODE_SNIPPETS = [
 function TokenLine({ line }) {
   if (line.type === 'annotation') {
     return (
-      <div className="text-amber-600 dark:text-amber-300">
+      <div className="text-amber-600 dark:text-white/[0.10]">
         {line.text}
       </div>
     );
@@ -80,20 +80,20 @@ function TokenLine({ line }) {
   if (line.type === 'keyword') {
     return (
       <div>
-        <span className="text-indigo-600 dark:text-indigo-400">{line.text}</span>
-        <span className="text-slate-700 dark:text-slate-300">{line.rest}</span>
+        <span className="text-indigo-600 dark:text-white/[0.10]">{line.text}</span>
+        <span className="text-slate-700 dark:text-zinc-300/[0.09]">{line.rest}</span>
       </div>
     );
   }
   if (line.type === 'type') {
     return (
       <div>
-        <span className="text-sky-600 dark:text-sky-400">{line.text}</span>
-        <span className="text-slate-700 dark:text-slate-300">{line.rest}</span>
+        <span className="text-sky-600 dark:text-zinc-200/[0.09]">{line.text}</span>
+        <span className="text-slate-700 dark:text-zinc-300/[0.08]">{line.rest}</span>
       </div>
     );
   }
-  return <div className="text-slate-600 dark:text-slate-400">{line.text}</div>;
+  return <div className="text-slate-600 dark:text-zinc-400/[0.08]">{line.text}</div>;
 }
 
 function ParallaxSnippet({ snippet, springX, springY, canParallax }) {
@@ -108,7 +108,7 @@ function ParallaxSnippet({ snippet, springX, springY, canParallax }) {
       }`}
     >
       <div
-        className={`rounded-xl border border-indigo-500/15 bg-white/40 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed backdrop-blur-[1px] dark:border-indigo-400/15 dark:bg-slate-900/35 sm:text-xs ${snippet.anim}`}
+        className={`rounded-xl border border-indigo-500/15 bg-white/40 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed backdrop-blur-[1px] dark:border-white/[0.07] dark:bg-white/[0.02] sm:text-xs ${snippet.anim}`}
       >
         {snippet.lines.map((line, idx) => (
           <TokenLine key={idx} line={line} />
@@ -132,7 +132,7 @@ export default function JavaCodeBackground({
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
       {/* Subtle radial edge fade so foreground content always stays crisp */}
-      <div className="absolute inset-0 opacity-[0.22] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_95%)] dark:opacity-[0.24]">
+      <div className="absolute inset-0 opacity-[0.22] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_95%)] dark:opacity-100">
         {CODE_SNIPPETS.map((snippet) => (
           <ParallaxSnippet
             key={snippet.id}

@@ -32,7 +32,7 @@ export function SocialIconLinks({ size = 'md', className = '' }) {
           rel="noopener noreferrer"
           aria-label="GitHub"
           title="GitHub"
-          className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-slate-700/90 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 dark:hover:shadow-indigo-400/20 ${sizeClasses}`}
+          className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:border-[#3F3F46] dark:hover:bg-[#27272A] dark:hover:text-white dark:hover:shadow-[0_0_16px_rgba(255,255,255,0.08)] dark:focus-visible:outline-white/50 ${sizeClasses}`}
         >
           <GitHubLogo className={iconClasses} />
         </a>
@@ -43,7 +43,7 @@ export function SocialIconLinks({ size = 'md', className = '' }) {
           rel="noopener noreferrer"
           aria-label="LinkedIn"
           title="LinkedIn"
-          className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-sky-400 hover:text-sky-600 hover:shadow-lg hover:shadow-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-700/90 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:hover:shadow-sky-400/20 ${sizeClasses}`}
+          className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-sky-400 hover:text-sky-600 hover:shadow-lg hover:shadow-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:border-[#3F3F46] dark:hover:bg-[#27272A] dark:hover:text-white dark:hover:shadow-[0_0_16px_rgba(255,255,255,0.08)] dark:focus-visible:outline-white/50 ${sizeClasses}`}
         >
           <LinkedInLogo className={iconClasses} />
         </a>

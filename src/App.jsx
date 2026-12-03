@@ -95,10 +95,10 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen text-slate-900 dark:text-slate-100">
+      <div className="relative min-h-screen text-slate-900 dark:text-[#FAFAFA]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white dark:focus:bg-[#FAFAFA] dark:focus:text-[#09090B]"
         >
           Skip to main content
         </a>
@@ -119,8 +119,8 @@ export default function App() {
           <ExperienceSection />
         </main>
 
-        <footer className="border-t border-slate-200/80 bg-white/75 py-5 backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-950/75">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-600 sm:px-6 lg:flex-row lg:gap-6 dark:text-slate-400">
+        <footer className="border-t border-slate-200/80 bg-white/75 py-5 backdrop-blur-sm dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#71717A]">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-600 sm:px-6 lg:flex-row lg:gap-6 dark:text-[#71717A]">
             <p className="text-center font-medium lg:text-left">
               &copy; {new Date().getFullYear()} {PROFILE.name}
             </p>
@@ -128,16 +128,16 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-1.5 font-medium text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+                className="group inline-flex items-center gap-1.5 font-medium text-slate-700 transition hover:text-indigo-600 dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
               >
-                <Mail className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-indigo-600 transition dark:text-[#71717A] dark:group-hover:text-[#FAFAFA]" aria-hidden="true" />
                 <span>{PROFILE.email}</span>
               </a>
               <a
                 href={PROFILE.phoneHref}
-                className="inline-flex items-center gap-1.5 font-medium text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+                className="group inline-flex items-center gap-1.5 font-medium text-slate-700 transition hover:text-indigo-600 dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-sky-600 transition dark:text-[#71717A] dark:group-hover:text-[#FAFAFA]" aria-hidden="true" />
                 <span>{PROFILE.phone}</span>
               </a>
             </div>
@@ -147,7 +147,7 @@ export default function App() {
               <a
                 href={PROFILE.resumeUrl}
                 download="Hariharan_Resume.pdf"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/90 px-3 text-xs font-semibold whitespace-nowrap text-indigo-700 transition hover:border-indigo-400 hover:bg-indigo-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-indigo-500/35 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:border-indigo-400 dark:hover:bg-indigo-500 dark:hover:text-white"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/90 px-3 text-xs font-semibold whitespace-nowrap text-indigo-700 transition hover:border-indigo-400 hover:bg-indigo-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:border-[#3F3F46] dark:hover:bg-[#27272A] dark:hover:text-white dark:focus-visible:outline-white/50"
               >
                 <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Resume
