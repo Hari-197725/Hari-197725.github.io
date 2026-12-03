@@ -1,12 +1,55 @@
-import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Landmark, ListChecks, Terminal } from 'lucide-react';
+import {
+  Blocks,
+  Code2,
+  Coffee,
+  Database,
+  ExternalLink,
+  FileCode2,
+  Flame,
+  Landmark,
+  Layers,
+  Leaf,
+  ListChecks,
+  Terminal,
+} from 'lucide-react';
 import { FEATURED_PROJECT, PROJECTS } from '../data/portfolioData';
 
 const PROJECT_ICONS = {
   'list-checks': ListChecks,
   landmark: Landmark,
   terminal: Terminal,
+};
+
+const TECH_STACK_BADGES = {
+  'Java 17': {
+    icon: Coffee,
+    iconColor: 'text-orange-500 dark:text-orange-400',
+  },
+  'Spring Boot': {
+    icon: Leaf,
+    iconColor: 'text-emerald-600 dark:text-emerald-400',
+  },
+  PostgreSQL: {
+    icon: Database,
+    iconColor: 'text-blue-600 dark:text-sky-400',
+  },
+  'Spring Data JPA': {
+    icon: Layers,
+    iconColor: 'text-emerald-600 dark:text-emerald-400',
+  },
+  Hibernate: {
+    icon: Blocks,
+    iconColor: 'text-amber-600 dark:text-amber-400',
+  },
+  'Firebase Auth': {
+    icon: Flame,
+    iconColor: 'text-amber-600 dark:text-amber-400',
+  },
+  'Swagger / OpenAPI': {
+    icon: FileCode2,
+    iconColor: 'text-teal-600 dark:text-teal-400',
+  },
 };
 
 const gridVariants = {
@@ -28,84 +71,20 @@ const cardVariants = {
 };
 
 function FeaturedProjectShowcase({ isHighlighted }) {
-  const cardRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [canSpotlight, setCanSpotlight] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const update = () => {
-      setCanSpotlight(media.matches && !reduced.matches);
-    };
-    update();
-
-    media.addEventListener('change', update);
-    reduced.addEventListener('change', update);
-    return () => {
-      media.removeEventListener('change', update);
-      reduced.removeEventListener('change', update);
-    };
-  }, []);
-
-  const handleMouseMove = (event) => {
-    if (!canSpotlight || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    cardRef.current.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
-    cardRef.current.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
-  };
-
   return (
     <motion.article
-      ref={cardRef}
       id={`project-${FEATURED_PROJECT.id}`}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => {
-        if (canSpotlight) setIsHovered(true);
-      }}
-      onMouseLeave={() => setIsHovered(false)}
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5 }}
-      className={`relative scroll-mt-24 overflow-hidden rounded-2xl border border-l-4 border-l-indigo-600 bg-white/85 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg dark:border-l-[#10B981] dark:bg-[#111716] dark:hover:shadow-[0_12px_32px_rgba(16,185,129,0.09)] sm:p-8 ${
+      className={`scroll-mt-24 rounded-2xl border border-l-4 border-l-indigo-600 bg-white/85 p-6 backdrop-blur-sm transition-colors duration-300 dark:border-l-[#10B981] dark:bg-[#111716] sm:p-8 ${
         isHighlighted
           ? 'border-indigo-400 ring-2 ring-indigo-500 shadow-2xl shadow-indigo-500/25 dark:border-emerald-400/70 dark:ring-emerald-500/50 dark:shadow-[0_0_24px_rgba(16,185,129,0.14)]'
-          : 'border-slate-200/80 shadow-sm hover:border-indigo-300/80 dark:border-[#1E2926] dark:hover:border-emerald-500/40'
+          : 'border-slate-200/80 shadow-sm dark:border-[#1E2926]'
       }`}
     >
-      {/* Mouse-tracking spotlight glow on desktop hover */}
-      {canSpotlight && (
-        <>
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300 ${
-              isHovered ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{
-              background:
-                'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spotlight-bg), transparent 72%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 rounded-2xl p-[1px] transition-opacity duration-300 ${
-              isHovered ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{
-              background:
-                'radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--skills-border-a), var(--skills-border-b) 45%, transparent 72%)',
-              WebkitMask:
-                'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-            }}
-          />
-        </>
-      )}
-
-      <div className="relative z-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.25fr_1fr]">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.25fr_1fr]">
         {/* Left Column: Overview & Scannable Highlights */}
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -184,15 +163,22 @@ function FeaturedProjectShowcase({ isHighlighted }) {
             <p className="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#647470]">
               Tech Stack
             </p>
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {FEATURED_PROJECT.tech.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-md border border-indigo-200/90 bg-indigo-50/90 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300"
-                >
-                  {item}
-                </span>
-              ))}
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {FEATURED_PROJECT.tech.map((item) => {
+                const badge = TECH_STACK_BADGES[item];
+                const IconComponent = badge?.icon || Code2;
+                const iconColor = badge?.iconColor || 'text-slate-500 dark:text-[#9CA8A5]';
+
+                return (
+                  <span
+                    key={item}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-[#1E2926] dark:bg-[#141D1B] dark:text-[#F4F7F6]"
+                  >
+                    <IconComponent className={`h-3.5 w-3.5 shrink-0 ${iconColor}`} aria-hidden="true" />
+                    <span>{item}</span>
+                  </span>
+                );
+              })}
             </div>
             <p className="mt-2.5 font-mono text-[11px] text-slate-500 dark:text-[#647470]">
               + {FEATURED_PROJECT.extraTech}
