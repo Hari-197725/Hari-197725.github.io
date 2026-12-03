@@ -92,8 +92,8 @@ const PRIMARY_STACK = [
 
     const accentClasses =
       accent === 'sky'
-        ? 'hover:border-sky-400 hover:text-sky-600 hover:shadow-sky-500/20 focus-visible:outline-sky-500 dark:hover:border-[#3F3F46] dark:hover:bg-[#27272A] dark:hover:text-white dark:hover:shadow-[0_0_16px_rgba(255,255,255,0.08)] dark:focus-visible:outline-white/50'
-        : 'hover:border-indigo-400 hover:text-indigo-600 hover:shadow-indigo-500/20 focus-visible:outline-indigo-500 dark:hover:border-[#3F3F46] dark:hover:bg-[#27272A] dark:hover:text-white dark:hover:shadow-[0_0_16px_rgba(255,255,255,0.08)] dark:focus-visible:outline-white/50';
+        ? 'hover:border-sky-400 hover:text-sky-600 hover:shadow-sky-500/20 focus-visible:outline-sky-500 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-500/10 dark:hover:text-[#34D399] dark:hover:shadow-[0_0_16px_rgba(16,185,129,0.16)] dark:focus-visible:outline-emerald-400'
+        : 'hover:border-indigo-400 hover:text-indigo-600 hover:shadow-indigo-500/20 focus-visible:outline-indigo-500 dark:hover:border-emerald-500/50 dark:hover:bg-emerald-500/10 dark:hover:text-[#34D399] dark:hover:shadow-[0_0_16px_rgba(16,185,129,0.16)] dark:focus-visible:outline-emerald-400';
 
     return (
     <div
@@ -111,7 +111,7 @@ const PRIMARY_STACK = [
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         aria-label={`${label}: ${value} (click to copy)`}
-        className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] ${accentClasses}`}
+        className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-[#1E2926] dark:bg-[#141D1B] dark:text-[#F4F7F6] ${accentClasses}`}
       >
         {copied ? (
           <Check className="h-5 w-5 text-emerald-500 dark:text-emerald-400" aria-hidden="true" />
@@ -135,8 +135,8 @@ const PRIMARY_STACK = [
               transition={{ duration: 0.16, ease: 'easeOut' }}
               className={`rounded-lg border px-2.5 py-1.5 font-mono text-xs font-medium whitespace-nowrap shadow-lg backdrop-blur-md ${
                 copied
-                  ? 'border-emerald-500/60 bg-emerald-600 text-white shadow-emerald-600/25 dark:border-emerald-400/50 dark:bg-emerald-500 dark:text-[#09090B]'
-                  : 'border-slate-200/90 bg-white/95 text-slate-800 shadow-slate-900/10 dark:border-[#27272A] dark:bg-[#121215]/95 dark:text-[#FAFAFA] dark:shadow-black/60'
+                  ? 'border-emerald-500/60 bg-emerald-600 text-white shadow-emerald-600/25 dark:border-emerald-400/50 dark:bg-[#10B981] dark:text-[#05110D]'
+                  : 'border-slate-200/90 bg-white/95 text-slate-800 shadow-slate-900/10 dark:border-[#1E2926] dark:bg-[#111716]/95 dark:text-[#F4F7F6] dark:shadow-black/60'
               }`}
             >
               {copied ? 'Copied ✓' : value}
@@ -223,7 +223,7 @@ function ProfileSummaryCard({ canTilt }) {
             : { opacity: [0.4, 0.78, 0.4], scale: [0.98, 1.02, 0.98] }
         }
         transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -inset-1 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-500/20 via-sky-400/15 to-violet-500/20 blur-xl dark:from-white/[0.06] dark:via-zinc-400/[0.04] dark:to-white/[0.05]"
+        className="pointer-events-none absolute -inset-1 -z-10 rounded-3xl bg-gradient-to-tr from-indigo-500/20 via-sky-400/15 to-violet-500/20 blur-xl dark:from-emerald-500/[0.10] dark:via-teal-400/[0.06] dark:to-emerald-400/[0.08]"
       />
 
       <motion.aside
@@ -243,7 +243,7 @@ function ProfileSummaryCard({ canTilt }) {
         whileHover={canTilt ? { y: -4 } : undefined}
         transition={{ duration: 0.2 }}
         aria-label="Profile Summary"
-        className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-white/85 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-md transition-colors duration-200 dark:border-[#27272A] dark:bg-[#121215] dark:shadow-black/50 dark:hover:border-[#3F3F46]"
+        className="relative overflow-hidden rounded-2xl border border-slate-200/85 bg-white/85 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-md transition-colors duration-200 dark:border-[#1E2926] dark:bg-[#111716] dark:shadow-black/50 dark:hover:border-emerald-500/40"
       >
         {/* Subtle animated border shimmer */}
         <motion.div
@@ -294,38 +294,38 @@ function ProfileSummaryCard({ canTilt }) {
         )}
 
         <div className="relative z-10">
-          <h2 className="border-b border-slate-200/80 pb-3 text-xs font-bold tracking-wider text-indigo-600 uppercase dark:border-[#27272A] dark:text-[#A1A1AA]">
+          <h2 className="border-b border-slate-200/80 pb-3 text-xs font-bold tracking-wider text-indigo-600 uppercase dark:border-[#1E2926] dark:text-emerald-400">
             Profile Summary
           </h2>
 
           <dl className="mt-4 space-y-4">
             <div>
-              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#71717A]">
+              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#647470]">
                 TARGET ROLE
               </dt>
-              <dd className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#FAFAFA]">
+              <dd className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#F4F7F6]">
                 {PROFILE.targetRole}
               </dd>
             </div>
 
             <div>
-              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#71717A]">
+              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#647470]">
                 CORE FOCUS
               </dt>
-              <dd className="mt-1 text-sm font-medium leading-relaxed text-slate-800 dark:text-[#A1A1AA]">
+              <dd className="mt-1 text-sm font-medium leading-relaxed text-slate-800 dark:text-[#9CA8A5]">
                 {PROFILE.coreFocus}
               </dd>
             </div>
 
             <div>
-              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#71717A]">
+              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-[#647470]">
                 PRIMARY STACK
               </dt>
               <dd className="mt-2 flex flex-wrap gap-2">
                 {PRIMARY_STACK.map((tech) => (
                   <span
                     key={tech.name}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50/90 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50/90 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-[#1E2926] dark:bg-[#141D1B] dark:text-[#F4F7F6]"
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${tech.dotClass}`} aria-hidden="true" />
                     {tech.name}
@@ -383,7 +383,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="lg:col-span-7"
         >
-          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 backdrop-blur-sm dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] sm:text-sm">
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 backdrop-blur-sm dark:border-[#1E2926] dark:bg-[#141D1B] dark:text-emerald-300 sm:text-sm">
             <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
@@ -393,16 +393,16 @@ export default function HeroSection() {
 
           <h1
             id="hero-heading"
-            className="bg-gradient-to-r from-slate-900 via-indigo-800 to-indigo-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-zinc-100 dark:to-zinc-400 sm:text-5xl lg:text-6xl"
+            className="bg-gradient-to-r from-slate-900 via-indigo-800 to-indigo-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent dark:from-white dark:via-emerald-50 dark:to-emerald-300 sm:text-5xl lg:text-6xl"
           >
             {PROFILE.name}
           </h1>
 
-          <p className="mt-2 text-lg font-semibold tracking-tight text-slate-800 dark:text-[#FAFAFA] sm:text-xl">
+          <p className="mt-2 text-lg font-semibold tracking-tight text-slate-800 dark:text-[#F4F7F6] sm:text-xl">
             {PROFILE.role}
           </p>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-[#A1A1AA] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 dark:text-[#9CA8A5] sm:text-lg">
             {PROFILE.heroIntro}
           </p>
 
@@ -411,7 +411,7 @@ export default function HeroSection() {
             <a
               href={PROFILE.resumeUrl}
               download="Hariharan_Resume.pdf"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:px-5 dark:bg-[#FAFAFA] dark:text-[#09090B] dark:shadow-[0_0_20px_rgba(255,255,255,0.12)] dark:hover:bg-[#E4E4E7] dark:hover:shadow-[0_0_24px_rgba(255,255,255,0.22)] dark:focus-visible:outline-white/60"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-semibold whitespace-nowrap text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:px-5 dark:bg-[#10B981] dark:font-bold dark:text-[#05110D] dark:shadow-[0_0_20px_rgba(16,185,129,0.25)] dark:hover:bg-[#34D399] dark:hover:shadow-[0_0_26px_rgba(52,211,153,0.4)] dark:focus-visible:outline-emerald-400"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               Resume

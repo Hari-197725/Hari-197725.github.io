@@ -14,14 +14,14 @@
 }
 
 .dark {
-  --spotlight-bg: rgba(255, 255, 255, 0.055);
-  --spotlight-border-a: rgba(255, 255, 255, 0.3);
-  --spotlight-border-b: rgba(161, 161, 170, 0.15);
-  --summary-shimmer-a: rgba(255, 255, 255, 0.24);
-  --summary-shimmer-b: rgba(161, 161, 170, 0.1);
-  --summary-shimmer-c: rgba(255, 255, 255, 0.2);
-  --skills-border-a: rgba(255, 255, 255, 0.28);
-  --skills-border-b: rgba(161, 161, 170, 0.14);
+  --spotlight-bg: rgba(16, 185, 129, 0.09);
+  --spotlight-border-a: rgba(16, 185, 129, 0.48);
+  --spotlight-border-b: rgba(20, 184, 166, 0.24);
+  --summary-shimmer-a: rgba(16, 185, 129, 0.36);
+  --summary-shimmer-b: rgba(20, 184, 166, 0.16);
+  --summary-shimmer-c: rgba(52, 211, 153, 0.32);
+  --skills-border-a: rgba(16, 185, 129, 0.45);
+  --skills-border-b: rgba(20, 184, 166, 0.22);
 }
 
 @layer base {

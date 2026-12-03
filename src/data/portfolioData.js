@@ -1,7 +1,7 @@
 export const PROFILE = {
   name: 'Hariharan M N',
   initials: 'HM',
-  avatarUrl: './profile.jpg',
+  avatarUrl: './profile.jpeg',
   role: 'Backend Software Developer',
   targetRole: 'Entry-Level Java Developer',
   coreFocus:

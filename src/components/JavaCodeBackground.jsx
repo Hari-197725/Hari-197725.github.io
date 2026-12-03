@@ -72,7 +72,7 @@ const CODE_SNIPPETS = [
 function TokenLine({ line }) {
   if (line.type === 'annotation') {
     return (
-      <div className="text-amber-600 dark:text-white/[0.10]">
+      <div className="text-amber-600 dark:text-emerald-400/[0.12]">
         {line.text}
       </div>
     );
@@ -80,20 +80,20 @@ function TokenLine({ line }) {
   if (line.type === 'keyword') {
     return (
       <div>
-        <span className="text-indigo-600 dark:text-white/[0.10]">{line.text}</span>
-        <span className="text-slate-700 dark:text-zinc-300/[0.09]">{line.rest}</span>
+        <span className="text-indigo-600 dark:text-emerald-400/[0.12]">{line.text}</span>
+        <span className="text-slate-700 dark:text-emerald-300/[0.10]">{line.rest}</span>
       </div>
     );
   }
   if (line.type === 'type') {
     return (
       <div>
-        <span className="text-sky-600 dark:text-zinc-200/[0.09]">{line.text}</span>
-        <span className="text-slate-700 dark:text-zinc-300/[0.08]">{line.rest}</span>
+        <span className="text-sky-600 dark:text-emerald-300/[0.11]">{line.text}</span>
+        <span className="text-slate-700 dark:text-emerald-200/[0.09]">{line.rest}</span>
       </div>
     );
   }
-  return <div className="text-slate-600 dark:text-zinc-400/[0.08]">{line.text}</div>;
+  return <div className="text-slate-600 dark:text-[#9CA8A5]/[0.10]">{line.text}</div>;
 }
 
 function ParallaxSnippet({ snippet, springX, springY, canParallax }) {
@@ -108,7 +108,7 @@ function ParallaxSnippet({ snippet, springX, springY, canParallax }) {
       }`}
     >
       <div
-        className={`rounded-xl border border-indigo-500/15 bg-white/40 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed backdrop-blur-[1px] dark:border-white/[0.07] dark:bg-white/[0.02] sm:text-xs ${snippet.anim}`}
+        className={`rounded-xl border border-indigo-500/15 bg-white/40 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed backdrop-blur-[1px] dark:border-emerald-400/[0.09] dark:bg-[#111716]/40 sm:text-xs ${snippet.anim}`}
       >
         {snippet.lines.map((line, idx) => (
           <TokenLine key={idx} line={line} />

@@ -25,7 +25,7 @@ export default function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-y border-slate-200/70 py-20 transition-colors duration-300 dark:border-[#27272A]"
+      className="border-y border-slate-200/70 py-20 transition-colors duration-300 dark:border-[#1E2926]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Full-Width Top Header & Bold Lead Summary */}
@@ -34,18 +34,18 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
-          className="mb-10 border-b border-slate-200/80 pb-8 dark:border-[#27272A]"
+          className="mb-10 border-b border-slate-200/80 pb-8 dark:border-[#1E2926]"
         >
-          <p className="font-mono text-xs font-semibold tracking-wider text-indigo-600 uppercase dark:text-[#71717A]">
+          <p className="font-mono text-xs font-semibold tracking-wider text-indigo-600 uppercase dark:text-emerald-400">
             About Me
           </p>
           <h2
             id="about-heading"
-            className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-[#FAFAFA] sm:text-3xl"
+            className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F7F6] sm:text-3xl"
           >
             Backend engineering focused on clarity and reliability
           </h2>
-          <p className="mt-4 max-w-4xl text-lg font-medium leading-snug text-slate-800 md:text-xl dark:text-[#FAFAFA]">
+          <p className="mt-4 max-w-4xl text-lg font-medium leading-snug text-slate-800 md:text-xl dark:text-[#F4F7F6]">
             Backend Software Developer focused on Java 17, Spring Boot, and PostgreSQL systems.
           </p>
         </motion.div>
@@ -66,10 +66,10 @@ export default function AboutSection() {
                   src={PROFILE.avatarUrl}
                   alt={PROFILE.name}
                   onError={() => setImgError(true)}
-                  className="h-full w-full scale-115 object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.2]"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-105"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-slate-200 font-mono text-4xl font-bold tracking-wider text-slate-700 dark:bg-[#18181B] dark:text-[#FAFAFA]">
+                <div className="flex h-full w-full items-center justify-center bg-slate-200 font-mono text-4xl font-bold tracking-wider text-slate-700 dark:bg-[#141D1B] dark:text-[#F4F7F6]">
                   {PROFILE.initials}
                 </div>
               )}
@@ -83,7 +83,7 @@ export default function AboutSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08 }}
           >
-            <div className="space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-[#A1A1AA]">
+            <div className="space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-[#9CA8A5]">
               {PROFILE.aboutParagraphs.slice(1).map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -95,11 +95,11 @@ export default function AboutSection() {
                 return (
                   <li key={item.title} className="flex items-start gap-3">
                     <IconComponent
-                      className="mt-1 h-4 w-4 shrink-0 text-indigo-600 dark:text-[#FAFAFA]"
+                      className="mt-1 h-4 w-4 shrink-0 text-indigo-600 dark:text-emerald-400"
                       aria-hidden="true"
                     />
-                    <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-[#A1A1AA]">
-                      <strong className="font-semibold text-slate-900 dark:text-[#FAFAFA]">
+                    <p className="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-[#9CA8A5]">
+                      <strong className="font-semibold text-slate-900 dark:text-[#F4F7F6]">
                         {item.title}
                       </strong>{' '}
                       — {item.description}

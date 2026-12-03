@@ -243,9 +243,9 @@ function SkillCategoryCard({
         }
         whileHover={canTilt ? { y: -4 } : undefined}
         transition={{ duration: 0.2 }}
-        className={`group relative flex h-full flex-col rounded-2xl border border-slate-200/85 bg-white/85 p-6 shadow-sm backdrop-blur-sm transition-colors duration-200 dark:border-[#27272A] dark:bg-[#121215] dark:hover:border-[#3F3F46] ${
+        className={`group relative flex h-full flex-col rounded-2xl border border-slate-200/85 bg-white/85 p-6 shadow-sm backdrop-blur-sm transition-colors duration-200 dark:border-[#1E2926] dark:bg-[#111716] dark:hover:border-emerald-500/40 ${
           isCardActive
-            ? 'z-20 border-indigo-300/90 shadow-lg dark:border-[#3F3F46] dark:shadow-black/50'
+            ? 'z-20 border-indigo-300/90 shadow-lg dark:border-emerald-500/40 dark:shadow-black/50'
             : ''
         }`}
       >
@@ -280,10 +280,10 @@ function SkillCategoryCard({
         )}
 
         <div className="relative z-10 flex items-center justify-between gap-2">
-          <h3 className="text-base font-bold text-slate-900 dark:text-[#FAFAFA]">
+          <h3 className="text-base font-bold text-slate-900 dark:text-[#F4F7F6]">
             {category.title}
           </h3>
-          <span className="font-mono text-[11px] text-slate-400 dark:text-[#71717A]">
+          <span className="font-mono text-[11px] text-slate-400 dark:text-[#647470]">
             {category.items.length}
           </span>
         </div>
@@ -304,10 +304,10 @@ function SkillCategoryCard({
                 aria-expanded={isSelected}
                 onClick={() => onToggleSkill(category.title, skill)}
                 style={{ '--badge-glow': brand.glow }}
-                className={`skill-badge group/badge inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:focus-visible:outline-white/50 ${
+                className={`skill-badge group/badge inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:focus-visible:outline-emerald-400 ${
                   isSelected
                     ? brand.badgeActive
-                    : `border-slate-200 bg-slate-50/90 text-slate-700 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA] ${brand.badgeHover}`
+                    : `border-slate-200 bg-slate-50/90 text-slate-700 dark:border-[#1E2926] dark:bg-[#141D1B] dark:text-[#F4F7F6] ${brand.badgeHover}`
                 }`}
               >
                 <IconComponent
@@ -332,17 +332,17 @@ function SkillCategoryCard({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.97 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className={`relative z-20 mt-4 rounded-xl border bg-white/95 p-3.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:bg-[#121215]/95 dark:shadow-black/60 ${selectedBrand.popoverBorder}`}
+              className={`relative z-20 mt-4 rounded-xl border bg-white/95 p-3.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:bg-[#111716]/95 dark:shadow-black/60 ${selectedBrand.popoverBorder}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 dark:bg-[#18181B]">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-100 dark:bg-[#141D1B]">
                     <SelectedIcon
                       aria-hidden="true"
                       className={`h-3.5 w-3.5 ${selectedBrand.iconColor}`}
                     />
                   </span>
-                  <span className="text-xs font-bold text-slate-900 dark:text-[#FAFAFA]">
+                  <span className="text-xs font-bold text-slate-900 dark:text-[#F4F7F6]">
                     {selectedSkill.name}
                   </span>
                 </div>
@@ -351,13 +351,13 @@ function SkillCategoryCard({
                   type="button"
                   onClick={onClosePopover}
                   aria-label="Close skill details"
-                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:text-[#71717A] dark:hover:bg-[#18181B] dark:hover:text-[#FAFAFA]"
+                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:text-[#647470] dark:hover:bg-[#141D1B] dark:hover:text-[#F4F7F6]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
 
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-[#A1A1AA]">
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-[#9CA8A5]">
                 {selectedSkill.summary}
               </p>
 
@@ -368,7 +368,7 @@ function SkillCategoryCard({
                     onClosePopover();
                     onViewProjects(selectedSkill.projectIds);
                   }}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-[#E4E4E7]"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 dark:bg-[#10B981] dark:font-bold dark:text-[#05110D] dark:hover:bg-[#34D399]"
                 >
                   <span>
                     {selectedSkill.projectIds.length === 1
@@ -454,16 +454,16 @@ export default function SkillsSection({ onViewProjects }) {
           transition={{ duration: 0.5 }}
           className="mb-10 max-w-2xl"
         >
-          <p className="font-mono text-xs font-semibold tracking-wider text-indigo-600 uppercase dark:text-[#71717A]">
+          <p className="font-mono text-xs font-semibold tracking-wider text-indigo-600 uppercase dark:text-emerald-400">
             Technical Skills
           </p>
           <h2
             id="skills-heading"
-            className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-[#FAFAFA] sm:text-3xl"
+            className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F7F6] sm:text-3xl"
           >
             Core technologies and engineering toolkit
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-[#A1A1AA]">
+          <p className="mt-2 text-sm text-slate-600 dark:text-[#9CA8A5]">
             Click any skill badge to see how I&apos;ve applied it and jump straight to related projects.
           </p>
         </motion.div>
