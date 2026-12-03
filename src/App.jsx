@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Download, Mail, Phone } from 'lucide-react';
 import AmbientBackground from './components/AmbientBackground';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -7,11 +8,10 @@ import AboutSection from './components/AboutSection';
 import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
 import ExperienceSection from './components/ExperienceSection';
-import ContactSection from './components/ContactSection';
 import { SocialIconLinks } from './components/SocialLinks';
 import { PROFILE } from './data/portfolioData';
 
-const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'experience'];
 
 export default function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -74,7 +74,7 @@ export default function App() {
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 10;
 
       if (atBottom) {
-        setActiveSection('contact');
+        setActiveSection('experience');
         return;
       }
 
@@ -117,21 +117,40 @@ export default function App() {
           <SkillsSection onViewProjects={handleViewRelatedProjects} />
           <ProjectsSection highlightedProjectIds={highlightedProjectIds} />
           <ExperienceSection />
-          <ContactSection />
         </main>
 
-        <footer className="border-t border-slate-200/80 bg-white/70 py-7 backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-950/70">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-slate-500 dark:text-slate-400 sm:px-6 sm:text-sm">
-            <p>
-              &copy; {new Date().getFullYear()} {PROFILE.name}. Built with React, Tailwind CSS &amp; Framer Motion.
+        <footer className="border-t border-slate-200/80 bg-white/75 py-5 backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-950/75">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-600 sm:px-6 lg:flex-row lg:gap-6 dark:text-slate-400">
+            <p className="text-center font-medium lg:text-left">
+              &copy; {new Date().getFullYear()} {PROFILE.name}
             </p>
-            <div className="flex items-center gap-4">
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-1.5 font-medium text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                <span>{PROFILE.email}</span>
+              </a>
+              <a
+                href={PROFILE.phoneHref}
+                className="inline-flex items-center gap-1.5 font-medium text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+                <span>{PROFILE.phone}</span>
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2.5">
               <SocialIconLinks size="sm" />
               <a
-                href="#home"
-                className="font-semibold text-slate-700 transition hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+                href={PROFILE.resumeUrl}
+                download="Hariharan_Resume.pdf"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50/90 px-3 text-xs font-semibold whitespace-nowrap text-indigo-700 transition hover:border-indigo-400 hover:bg-indigo-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-indigo-500/35 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:border-indigo-400 dark:hover:bg-indigo-500 dark:hover:text-white"
               >
-                Back to top ↑
+                <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                Resume
               </a>
             </div>
           </div>

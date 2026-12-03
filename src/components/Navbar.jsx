@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
 ];
 
 export default function Navbar({ activeSection, isDark, onToggleTheme }) {
@@ -57,8 +56,8 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
                 key={item.id}
                 href={`#${item.id}`}
                 className={`relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${isActive
-                    ? 'text-indigo-600 dark:text-indigo-300'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                  ? 'text-indigo-600 dark:text-indigo-300'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
                   }`}
               >
                 {isActive && (
@@ -74,26 +73,41 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
           })}
         </div>
 
-        {/* Right: Light/Dark Toggle + Mobile Hamburger */}
+        {/* Right: Icon-Only Light/Dark Toggle + Mobile Hamburger */}
         <div className="flex shrink-0 items-center justify-self-end gap-2">
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-label="Toggle theme"
             aria-pressed={isDark}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white/80 px-2.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-indigo-500/50 dark:hover:text-indigo-300"
           >
-            {isDark ? (
-              <>
-                <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
-                <span className="hidden sm:inline">Light</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-4 w-4 text-indigo-600" aria-hidden="true" />
-                <span className="hidden sm:inline">Dark</span>
-              </>
-            )}
+            <AnimatePresence mode="wait" initial={false}>
+              {isDark ? (
+                <motion.span
+                  key="sun"
+                  initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                  className="inline-flex items-center justify-center"
+                >
+                  <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="moon"
+                  initial={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                  className="inline-flex items-center justify-center"
+                >
+                  <Moon className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                </motion.span>
+              )}
+            </AnimatePresence>
           </button>
 
           <button
@@ -133,8 +147,8 @@ export default function Navbar({ activeSection, isDark, onToggleTheme }) {
                     href={`#${item.id}`}
                     onClick={handleLinkClick}
                     className={`rounded-lg px-3 py-2.5 text-sm font-medium transition ${isActive
-                        ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300'
-                        : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900'
+                      ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300'
+                      : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900'
                       }`}
                   >
                     {item.label}

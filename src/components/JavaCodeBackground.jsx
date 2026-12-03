@@ -1,8 +1,11 @@
+import { motion, useSpring, useTransform } from 'framer-motion';
+
 const CODE_SNIPPETS = [
   {
     id: 'springboot',
     position: 'top-[8%] left-[4%] md:left-[6%]',
     anim: 'java-drift-1',
+    depth: 16,
     mobileVisible: true,
     lines: [
       { type: 'annotation', text: '@SpringBootApplication' },
@@ -13,6 +16,7 @@ const CODE_SNIPPETS = [
     id: 'rest-controller',
     position: 'top-[12%] right-[4%] md:right-[8%]',
     anim: 'java-drift-2',
+    depth: -20,
     mobileVisible: true,
     lines: [
       { type: 'annotation', text: '@RestController' },
@@ -23,6 +27,7 @@ const CODE_SNIPPETS = [
     id: 'list-generics',
     position: 'top-[38%] right-[2%] md:right-[14%]',
     anim: 'java-drift-3',
+    depth: 24,
     mobileVisible: false,
     lines: [
       { type: 'type', text: 'List<String> ', rest: 'routes = List.of("Madurai", "Chennai");' },
@@ -33,6 +38,7 @@ const CODE_SNIPPETS = [
     id: 'try-catch',
     position: 'bottom-[14%] left-[5%] md:left-[12%]',
     anim: 'java-drift-2',
+    depth: -16,
     mobileVisible: true,
     lines: [
       { type: 'keyword', text: 'try ', rest: '{ return ResponseEntity.ok(service.reserve(dto)); }' },
@@ -43,6 +49,7 @@ const CODE_SNIPPETS = [
     id: 'jpa-entity',
     position: 'bottom-[10%] right-[5%] md:right-[10%]',
     anim: 'java-drift-1',
+    depth: 20,
     mobileVisible: false,
     lines: [
       { type: 'annotation', text: '@Entity @Table(name = "reservations")' },
@@ -53,6 +60,7 @@ const CODE_SNIPPETS = [
     id: 'firebase-auth',
     position: 'top-[54%] left-[3%] md:left-[42%]',
     anim: 'java-drift-3',
+    depth: -14,
     mobileVisible: false,
     lines: [
       { type: 'type', text: 'FirebaseToken ', rest: 'token = FirebaseAuth.getInstance()' },
@@ -88,7 +96,36 @@ function TokenLine({ line }) {
   return <div className="text-slate-600 dark:text-slate-400">{line.text}</div>;
 }
 
-export default function JavaCodeBackground() {
+function ParallaxSnippet({ snippet, springX, springY, canParallax }) {
+  const x = useTransform(springX, (value) => value * snippet.depth);
+  const y = useTransform(springY, (value) => value * snippet.depth);
+
+  return (
+    <motion.div
+      style={canParallax ? { x, y } : undefined}
+      className={`absolute ${snippet.position} ${
+        snippet.mobileVisible ? 'block' : 'hidden md:block'
+      }`}
+    >
+      <div
+        className={`rounded-xl border border-indigo-500/15 bg-white/40 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed backdrop-blur-[1px] dark:border-indigo-400/15 dark:bg-slate-900/35 sm:text-xs ${snippet.anim}`}
+      >
+        {snippet.lines.map((line, idx) => (
+          <TokenLine key={idx} line={line} />
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+export default function JavaCodeBackground({
+  pointerX,
+  pointerY,
+  canParallax = false,
+}) {
+  const springX = useSpring(pointerX, { stiffness: 90, damping: 20 });
+  const springY = useSpring(pointerY, { stiffness: 90, damping: 20 });
+
   return (
     <div
       aria-hidden="true"
@@ -97,16 +134,13 @@ export default function JavaCodeBackground() {
       {/* Subtle radial edge fade so foreground content always stays crisp */}
       <div className="absolute inset-0 opacity-[0.22] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_95%)] dark:opacity-[0.24]">
         {CODE_SNIPPETS.map((snippet) => (
-          <div
+          <ParallaxSnippet
             key={snippet.id}
-            className={`absolute rounded-xl border border-indigo-500/15 bg-white/40 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed backdrop-blur-[1px] dark:border-indigo-400/15 dark:bg-slate-900/35 sm:text-xs ${snippet.position} ${snippet.anim} ${
-              snippet.mobileVisible ? 'block' : 'hidden md:block'
-            }`}
-          >
-            {snippet.lines.map((line, idx) => (
-              <TokenLine key={idx} line={line} />
-            ))}
-          </div>
+            snippet={snippet}
+            springX={springX}
+            springY={springY}
+            canParallax={canParallax}
+          />
         ))}
       </div>
     </div>

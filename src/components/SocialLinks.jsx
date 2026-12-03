@@ -19,33 +19,34 @@ export function LinkedInLogo({ className = 'h-5 w-5' }) {
 export function SocialIconLinks({ size = 'md', className = '' }) {
   const sizeClasses =
     size === 'sm'
-      ? 'h-9 w-9 rounded-lg'
-      : 'h-11 w-11 rounded-xl';
+        ? 'h-8 w-8 rounded-lg'
+        : 'h-11 w-11 rounded-xl';
   const iconClasses = size === 'sm' ? 'h-4 w-4' : 'h-5 w-5';
+  const gapClasses = size === 'sm' ? 'gap-2' : 'gap-2.5 sm:gap-3';
 
   return (
-    <div className={`inline-flex items-center gap-3 ${className}`}>
-      <a
-        href={PROFILE.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub"
-        title="GitHub"
-        className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-slate-700/90 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 dark:hover:shadow-indigo-400/20 ${sizeClasses}`}
-      >
-        <GitHubLogo className={iconClasses} />
-      </a>
+      <div className={`inline-flex items-center ${gapClasses} ${className}`}>
+        <a
+          href={PROFILE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+          className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-indigo-400 hover:text-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 dark:border-slate-700/90 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-indigo-300 dark:hover:shadow-indigo-400/20 ${sizeClasses}`}
+        >
+          <GitHubLogo className={iconClasses} />
+        </a>
 
-      <a
-        href={PROFILE.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="LinkedIn"
-        title="LinkedIn"
-        className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-sky-400 hover:text-sky-600 hover:shadow-lg hover:shadow-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-700/90 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:hover:shadow-sky-400/20 ${sizeClasses}`}
-      >
-        <LinkedInLogo className={iconClasses} />
-      </a>
-    </div>
-  );
+        <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+          className={`inline-flex items-center justify-center border border-slate-200/90 bg-white/85 text-slate-700 shadow-sm backdrop-blur-sm transition duration-200 hover:scale-110 hover:border-sky-400 hover:text-sky-600 hover:shadow-lg hover:shadow-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-700/90 dark:bg-slate-900/85 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300 dark:hover:shadow-sky-400/20 ${sizeClasses}`}
+        >
+          <LinkedInLogo className={iconClasses} />
+        </a>
+      </div>
+      );
 }
