@@ -1,53 +1,22 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import JavaCodeBackground from './JavaCodeBackground';
 import { SocialIconLinks } from './SocialLinks';
 import { PROFILE } from '../data/portfolioData';
 
-const FLOATING_PILLS = [
-  {
-    label: 'Java 17',
-    dotClass: 'bg-orange-500',
-    positionClass: '-left-4 top-3 sm:-left-8 sm:top-4',
-    yRange: [0, -6, 0],
-    duration: 4.2,
-    delay: 0,
-  },
-  {
-    label: 'Spring Boot',
-    dotClass: 'bg-emerald-500',
-    positionClass: '-right-4 top-10 sm:-right-8 sm:top-12',
-    yRange: [0, 6, 0],
-    duration: 4.8,
-    delay: 0.4,
-  },
-  {
-    label: 'PostgreSQL',
-    dotClass: 'bg-sky-500',
-    positionClass: '-left-4 bottom-10 sm:-left-8 sm:bottom-12',
-    yRange: [0, 5, 0],
-    duration: 4.5,
-    delay: 0.2,
-  },
-  {
-    label: 'Firebase Auth',
-    dotClass: 'bg-amber-500',
-    positionClass: '-right-4 bottom-3 sm:-right-7 sm:bottom-4',
-    yRange: [0, -5, 0],
-    duration: 5.1,
-    delay: 0.6,
-  },
+const PRIMARY_STACK = [
+  { name: 'Java 17', dotClass: 'bg-orange-500' },
+  { name: 'Spring Boot', dotClass: 'bg-emerald-500' },
+  { name: 'PostgreSQL', dotClass: 'bg-sky-500' },
+  { name: 'Firebase Auth', dotClass: 'bg-amber-500' },
 ];
 
 export default function HeroSection() {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden py-14 sm:py-20 lg:py-24"
+      className="relative overflow-hidden py-16 sm:py-24 lg:py-28"
     >
       <JavaCodeBackground />
 
@@ -96,83 +65,55 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right Side: Profile Photo + Floating Tech Pills + Compact Summary Card */}
-        <motion.div
+        {/* Right Side: Balanced Profile Summary Card */}
+        <motion.aside
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.12, ease: 'easeOut' }}
-          className="flex flex-col items-center lg:col-span-5"
+          aria-label="Profile Summary"
+          className="rounded-2xl border border-slate-200/85 bg-white/80 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-black/35 lg:col-span-5"
         >
-          {/* Photo Frame with Ambient Glow & Floating Tech Pills */}
-          <div className="relative mx-auto w-52 sm:w-60 lg:w-64">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-indigo-500/30 via-sky-400/25 to-violet-500/30 blur-2xl dark:from-indigo-500/35 dark:via-sky-500/25 dark:to-violet-500/30"
-            />
+          <h2 className="border-b border-slate-200/80 pb-3 text-xs font-bold tracking-wider text-indigo-600 uppercase dark:border-slate-800 dark:text-indigo-400">
+            Profile Summary
+          </h2>
 
-            <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-br from-indigo-600 to-sky-500 shadow-2xl shadow-indigo-950/10 ring-1 ring-white/40 dark:border-slate-700/80 dark:shadow-black/50 dark:ring-white/10">
-              {!imgError ? (
-                <img
-                  src={PROFILE.avatarUrl}
-                  alt={PROFILE.name}
-                  onError={() => setImgError(true)}
-                  className="h-full w-full scale-115 object-cover object-top"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center font-mono text-4xl font-bold tracking-wider text-white">
-                  {PROFILE.initials}
-                </div>
-              )}
+          <dl className="mt-4 space-y-4">
+            <div>
+              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                TARGET ROLE
+              </dt>
+              <dd className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                {PROFILE.targetRole}
+              </dd>
             </div>
 
-            {FLOATING_PILLS.map((pill) => (
-              <motion.div
-                key={pill.label}
-                aria-hidden="true"
-                animate={{ y: pill.yRange }}
-                transition={{
-                  duration: pill.duration,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: pill.delay,
-                }}
-                className={`pointer-events-none absolute z-10 inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/85 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-slate-800 shadow-lg shadow-slate-900/10 backdrop-blur-md dark:border-slate-700/80 dark:bg-slate-900/85 dark:text-slate-100 dark:shadow-black/40 sm:px-3 sm:py-1.5 sm:text-xs ${pill.positionClass}`}
-              >
-                <span className={`h-2 w-2 rounded-full ${pill.dotClass}`} />
-                {pill.label}
-              </motion.div>
-            ))}
-          </div>
+            <div>
+              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                CORE FOCUS
+              </dt>
+              <dd className="mt-1 text-sm font-medium leading-relaxed text-slate-800 dark:text-slate-200">
+                {PROFILE.coreFocus}
+              </dd>
+            </div>
 
-          {/* Compact Profile Summary Card */}
-          <aside
-            aria-label="Profile Summary"
-            className="mt-6 w-full max-w-md rounded-2xl border border-slate-200/85 bg-white/80 p-5 shadow-xl shadow-slate-900/5 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-black/35"
-          >
-            <h2 className="border-b border-slate-200/80 pb-2.5 text-xs font-bold tracking-wider text-indigo-600 uppercase dark:border-slate-800 dark:text-indigo-400">
-              Profile Summary
-            </h2>
-
-            <dl className="mt-3.5 space-y-3">
-              <div>
-                <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                  TARGET ROLE
-                </dt>
-                <dd className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  {PROFILE.targetRole}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                  CORE FOCUS
-                </dt>
-                <dd className="mt-0.5 text-sm font-medium leading-snug text-slate-800 dark:text-slate-200">
-                  {PROFILE.coreFocus}
-                </dd>
-              </div>
-            </dl>
-          </aside>
-        </motion.div>
+            <div>
+              <dt className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                PRIMARY STACK
+              </dt>
+              <dd className="mt-2 flex flex-wrap gap-2">
+                {PRIMARY_STACK.map((tech) => (
+                  <span
+                    key={tech.name}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-slate-50/90 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/85 dark:text-slate-200"
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-full ${tech.dotClass}`} aria-hidden="true" />
+                    {tech.name}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </motion.aside>
       </div>
     </section>
   );

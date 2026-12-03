@@ -250,26 +250,21 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, delay: 0.1 }}
-          className="mt-6 flex flex-col items-start justify-between gap-5 rounded-2xl border border-indigo-200/85 bg-white/90 p-6 shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-500/10 backdrop-blur-md transition duration-200 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/15 sm:flex-row sm:items-center dark:border-indigo-500/30 dark:bg-slate-900/85 dark:shadow-indigo-500/10 dark:ring-indigo-400/10 dark:hover:border-indigo-400/50"
+          className="mt-6 flex flex-col items-stretch justify-between gap-4 rounded-2xl border border-indigo-200/85 bg-white/90 px-5 py-4 shadow-lg shadow-indigo-500/10 ring-1 ring-indigo-500/10 backdrop-blur-md transition duration-200 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/15 sm:flex-row sm:items-center sm:px-6 dark:border-indigo-500/30 dark:bg-slate-900/85 dark:shadow-indigo-500/10 dark:ring-indigo-400/10 dark:hover:border-indigo-400/50"
         >
-          <div className="flex items-start gap-4 sm:items-center">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600 shadow-sm dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-400">
-              <FileText className="h-6 w-6" aria-hidden="true" />
+          <div className="flex items-center gap-3.5">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-600 shadow-sm dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-400">
+              <FileText className="h-5 w-5" aria-hidden="true" />
             </span>
-            <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Need a printable resume copy?
-              </h3>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                Download my full resume in PDF format directly.
-              </p>
-            </div>
+            <p className="text-sm font-semibold text-slate-900 dark:text-white sm:text-base">
+              Get a PDF copy of my resume.
+            </p>
           </div>
 
           <a
             href={PROFILE.resumeUrl}
             download="Hariharan_Resume.pdf"
-            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 sm:w-auto dark:bg-indigo-500 dark:hover:bg-indigo-400"
+            className="inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 sm:w-auto dark:bg-indigo-500 dark:hover:bg-indigo-400"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download Resume
